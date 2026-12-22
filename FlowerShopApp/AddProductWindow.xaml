@@ -1,0 +1,55 @@
+<Window x:Class="FlowerShopApp.AddProductWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Добавить товар" Height="520" Width="400"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize"
+        ShowInTaskbar="False">
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <Label Content="Название:*" FontWeight="SemiBold"/>
+                <TextBox Name="txtName" Height="30" Margin="0,0,0,10"/>
+
+                <Label Content="Категория:" FontWeight="SemiBold"/>
+                <ComboBox Name="cmbCategory" Height="30" Margin="0,0,0,10" IsEditable="True">
+                    <ComboBoxItem Content="Букеты"/>
+                    <ComboBoxItem Content="Композиции"/>
+                    <ComboBoxItem Content="Цветы"/>
+                    <ComboBoxItem Content="Упаковка"/>
+                    <ComboBoxItem Content="Наборы"/>
+                    <ComboBoxItem Content="Аксессуары"/>
+                </ComboBox>
+
+                <Label Content="Цена, ₽:*" FontWeight="SemiBold"/>
+                <TextBox Name="txtPrice" Height="30" Margin="0,0,0,10"/>
+
+                <Label Content="Остаток на складе:*" FontWeight="SemiBold"/>
+                <TextBox Name="txtStock" Height="30" Margin="0,0,0,10"/>
+
+                <CheckBox Name="chkIsAvailable" Content="Доступен для заказа"
+                          IsChecked="True" Margin="0,5,0,10"/>
+
+                <Label Content="Описание:" FontWeight="SemiBold"/>
+                <TextBox Name="txtDescription" Height="70" AcceptsReturn="True"
+                         TextWrapping="Wrap" Margin="0,0,0,10"/>
+
+                <Label Name="lblError" Foreground="Red" FontWeight="Bold"
+                       Visibility="Collapsed"/>
+            </StackPanel>
+        </ScrollViewer>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal"
+                    HorizontalAlignment="Right" Margin="0,10,0,0">
+            <Button Name="btnSave" Content="Сохранить" Width="100" Height="32"
+                    Click="BtnSave_Click" Background="#4CAF50" Foreground="White"
+                    FontWeight="Bold" Margin="0,0,10,0"/>
+            <Button Name="btnCancel" Content="Отмена" Width="100" Height="32"
+                    Click="BtnCancel_Click" IsCancel="True"/>
+        </StackPanel>
+    </Grid>
+</Window>
